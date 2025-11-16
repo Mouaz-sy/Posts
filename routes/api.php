@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CategoryPostController;
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\CommentsPostController;
 use Illuminate\Http\Request;
 use App\Models\FavoretUsersPoste;
@@ -33,4 +34,4 @@ Route::get('posts/{post}/categories', [CategoryPostController::class, 'indexForP
 Route::post('posts/{post}/categories', [CategoryPostController::class, 'attachCategories']);
 Route::delete('posts/{post}/categories/{category}', [CategoryPostController::class, 'detachCategory']);
 
-Route::apiResource('posts.comments',CommentsPostController::class)->middleware('auth:sanctum');
+Route::apiResource('posts.comments',CommentController::class)->middleware('auth:sanctum');
