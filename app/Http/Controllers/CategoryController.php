@@ -26,9 +26,6 @@ class CategoryController extends Controller
 
     public function show(Category $category)
     {
-        // $cateId = $category->id;
-        // $catsPost = Category::where('id', $cateId)->get();
-        // return response()->json([$catsPost], 200);c
         $category->load('posts');
         return response()->json($category, 200);
     }

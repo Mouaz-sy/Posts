@@ -8,16 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-/**
- * نموذج Post
- * يتوافق مع جدول 'posts' في قاعدة البيانات.
- */
+
 class Post extends Model
 {
     use HasFactory;
 
     /**
-     * الحقول التي يمكن تعيينها بشكل مجمع.
      * @var array<int, string>
      */
     protected $fillable = [
@@ -28,7 +24,6 @@ class Post extends Model
     ];
 
     /**
-     * إعداد الأعمدة لتكون من نوع تاريخ (datetime).
      * @var array
      */
     protected $casts = [

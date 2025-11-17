@@ -13,19 +13,16 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\FavoretUsersPosteController;
 
-
 Route::post('/register', [UserController::class, 'register']);
 Route::post('/login', [UserController::class, 'login']);
 Route::post('/logout', [UserController::class, 'logout'])->middleware('auth:sanctum');
 Route::get('/user', [UserController::class, 'userInfo'])->middleware('auth:sanctum');
 
-Route::apiResource('/posts', PostController::class)->only(['index', 'show'])->middleware('auth:sanctum');
-Route::apiResource('posts.comments', CommentController::class)->middleware('auth:sanctum')->only(['index', 'store', 'update', 'destroy']);
+Route::apiResource('/posts', PostController::class)->middleware('auth:sanctum');
+Route::apiResource('posts.comments', CommentController::class)->middleware('auth:sanctum');
 
 Route::apiResource('/favoret', FavoretUsersPosteController::class)->middleware('auth:sanctum');
 Route::apiResource('/profile', ProfileController::class)->middleware('auth:sanctum');
-
-
 
 Route::middleware(['auth:sanctum', 'is_admin'])->group(function () {
     Route::get('/users_role', [UserController::class, 'AllRole']);

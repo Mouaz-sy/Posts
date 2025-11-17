@@ -9,6 +9,5 @@ class FavoretUsersPoste extends Model
     protected $fillable = [
         'user_id',
         'post_id',
-        // 'userPost',
     ];
 }

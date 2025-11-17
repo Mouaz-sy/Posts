@@ -13,12 +13,31 @@ class CommentController extends Controller
 
     public function index(Post $post)
     {
-        $comments = $post->comments()->with('user:id,name')->get();
+        $comments = $post->comments()->where('status', 'approved')->with('user')->orderBy('created_at', 'desc')->get();
+        $formattedComments = $comments->map(function ($comment) {
+            return [
+                'Comment_id' => $comment->id,
+                'created_at' => $comment->created_at,
+                'create_by' => $comment->user->name,
+            ];
+        });
+
         return response()->json([
-            'post_id' => $post->id,
-            'comments' => $comments
+            'post' => $post->body,
+            'comments' => $formattedComments
         ], 200);
     }
+
+
+    // public function index(Post $post)
+    // {
+    //     //$comments = $post->comments()->where('status','approved')->with('user')->orderBy('created_at', 'desc')->paginate(5);
+    //     $comments = $post->comments()->where('status', 'approved')->with('user')->orderBy('created_at', 'desc')->paginate(5);
+    //     return response()->json([
+    //         'post' => $post->body,
+    //         'comments' => $comments->user->name,
+    //     ], 200);
+    // }
 
     public function store(Request $request, Post $post)
     {
@@ -32,7 +51,7 @@ class CommentController extends Controller
 
         $userId = Auth::id();
         $comment = Comment::create([
-            'comment_text' => $validatedData['comment_text'], // استخدام البيانات التي تم التحقق منها
+            'comment_text' => $validatedData['comment_text'],
             'post_id' => $post->id,
             'user_id' => $userId,
         ]);
@@ -46,7 +65,7 @@ class CommentController extends Controller
     }
 
 
-    public function update(Request $request, Post $post, Comment $comment) // <=== استقبل Post $post
+    public function update(Request $request, Post $post, Comment $comment)
     {
         $userId = Auth::id();
         if ($comment->user_id !== $userId) {
@@ -62,7 +81,7 @@ class CommentController extends Controller
             'comment_text' => 'required|string|max:1000',
         ]);
 
-        $comment->update($validatedData); // استخدم $comment->update()
+        $comment->update($validatedData);
 
         $comment->load('user:id,name');
         return response()->json([
@@ -70,7 +89,6 @@ class CommentController extends Controller
             'comment' => $comment
         ], 200);
     }
-
 
     public function destroy(Post $post, Comment $comment)
     {
@@ -87,9 +105,10 @@ class CommentController extends Controller
         $comment->delete();
         return response()->json(['message' => 'Comment deleted successfully.'], 200);
     }
+
     public function allComments()
     {
-        $comments = Comment::with(['post:id,title', 'user:id,name'])->paginate(15); // إضافة pagination
+        $comments = Comment::with(['post:id,title', 'user:id,name'])->paginate(15);
         return response()->json([
             'message' => 'All comments retrieved successfully.',
             'comments' => $comments

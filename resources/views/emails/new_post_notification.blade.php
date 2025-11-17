@@ -1,15 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
+@component('mail::message')
+# New Post Published!
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcame</title>
-</head>
+Hello Admin,
 
-<body>
-    <h1>HI {{ $user->name }}</h1>
-    <p>A New Post Has Been Published</p>
-</body>
+A new post titled "**{{ $post->title }}**" has been published on the blog.
 
-</html>
+**Post Content Preview:**
+{{ Str::limit($post->body, 200) }}
+
+@component('mail::button', ['url' => url('/posts/' . $post->id)])
+View Post
+@endcomponent
+
+Thank you for your attention.
+
+Regards,<br>
+{{ config('app.name') }}
+@endcomponent
